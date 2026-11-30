@@ -52,26 +52,6 @@ the accepted release baseline while this source extension receives review.
 Choose an environment through [Program's researcher-entry guide](https://github.com/driftframestudios/lims-eln-program-specification/issues/54).
 Continue scenario and recovery procedures through [#39](https://github.com/driftframestudios/lims-eln-simulated-final-state/issues/39).
 
-## Current accepted coordinate
-
-The [`repository role manifest`](release/repository-role.json) identifies this
-repository as the `simulated_final_state`, with repository release `0.3.1` and
-selected-future release `forecast-2028-FR-v1`. The
-[`constellation lock`](constellation.lock.json) keeps that signed Simulation
-baseline distinct from the accepted Enterprise and Comparative coordinates.
-
-The current comparison classifies all 17 Golden Specimen leaves: **10 agree, 4
-vary in explained ways, and 3 carry materially different measurement meanings**.
-The Enterprise result expresses DNA concentration while the selected future
-expresses copy number.
-
-**Current receiver:** accountable scientific mapping for the analyte, value, and
-unit relationship in [Comparative #44](https://github.com/driftframestudios/lims-eln-comparative-evidence/issues/44). The
-[`Coordination Horizon`](COORDINATION-HORIZON.json) owns the next action: record
-the supported measurement relationship, then assign any resulting change to its
-owning source or to a successor selected-future release. The signed release stays
-available as the recoverable baseline for that decision.
-
 ## Choose a route
 
 | Reader job | Start here | What this route establishes |
@@ -100,6 +80,26 @@ helps choose among four bounded workflows:
 These skills are self-contained and carry `source_band: public_possible` while
 natural use tests their local fit. A separate public-ready review is the event
 that can promote one into a public projection.
+
+## Current accepted coordinate
+
+The [`repository role manifest`](release/repository-role.json) identifies this
+repository as the `simulated_final_state`, with repository release `0.3.1` and
+selected-future release `forecast-2028-FR-v1`. The
+[`constellation lock`](constellation.lock.json) keeps that signed Simulation
+baseline distinct from the accepted Enterprise and Comparative coordinates.
+
+The current comparison classifies all 17 Golden Specimen leaves: **10 agree, 4
+vary in explained ways, and 3 carry materially different measurement meanings**.
+The Enterprise result expresses DNA concentration while the selected future
+expresses copy number.
+
+**Current receiver:** accountable scientific mapping for the analyte, value, and
+unit relationship in [Comparative #44](https://github.com/driftframestudios/lims-eln-comparative-evidence/issues/44). The
+[`Coordination Horizon`](COORDINATION-HORIZON.json) owns the next action: record
+the supported measurement relationship, then assign any resulting change to its
+owning source or to a successor selected-future release. The signed release stays
+available as the recoverable baseline for that decision.
 
 ## Selected future reality
 
