@@ -12,7 +12,7 @@ specifications.
 
 ## Start with one scenario
 
-**Quick start, from this checkout with Python 3.12 or newer:**
+**Quick start, from the repository root with Python 3.11 or newer:**
 
 ```bash
 PYTHONPATH=src python3 -m lims_eln_sim.cli \
@@ -31,15 +31,10 @@ fresh output directory for a separate experiment.
 To try one transition, [replay a custody correction](#replay-a-custody-correction).
 The example shows which state survives a rejected request and what changes on retry.
 
-Run a selected future laboratory workflow and inspect the result it produces.
-The core simulator uses Python's standard library. The [run example](#run-it)
-writes scenario results and observation artifacts to a chosen output directory.
-For a first experiment, retain the Golden Specimen fixture and inspect the
-result before changing one declared input.
-
-- **Read first:** the [published comparison](https://cometspectrum.io/reports/golden-specimen/comparison.html) shows where the two modeled paths agree and differ.
-- **Run a local scenario:** use [Run it](#run-it), then inspect the files in the selected output directory.
-- **Understand the storage model:** the [database guide](database/README.md) connects the oracle, its assumptions, and the fitting checks.
+The [published comparison](https://cometspectrum.io/reports/golden-specimen/comparison.html)
+shows how this selected future compares with the implementation. The
+[database guide](database/README.md) explains the oracle and its evidence boundary.
+The fuller [run and test route](#run-it) describes the remaining generated artifacts.
 
 For insurance and administrative questions, begin with Program's
 [contract examples](https://github.com/driftframestudios/lims-eln-program-specification/blob/main/docs/README.md#try-the-administrative-contract-kit).
