@@ -129,7 +129,7 @@ not reopen the simulated closures.
 - representative migration, rollback, clean restore, and data exit;
 - a canonical database oracle binding native PostgreSQL primitives, an
   expand-through-contract migration manifest, rehearsal evidence, recovery
-  objectives, and five acceptance projections into one comparison coordinate;
+  objectives, and acceptance projections into a comparison coordinate;
 - tenant authorization, recursive keyed trace pseudonymization, telemetry, and incident exercises;
 - an executable AWS Parameter Store and Secrets Manager provider boundary with
   value-free receipts;
@@ -137,10 +137,10 @@ not reopen the simulated closures.
 - a bounded-caller control plane with read, narrow-write, and approval-gated
   broad-write operations;
 - failure twins for missing approval, cross-tenant scope, and unreleased operations;
-- assumptions, forecasts, decisions, falsifiers, and four fully closed simulated
+- assumptions, forecasts, decisions, falsifiers, and fully closed simulated
   receipt manifests.
 
-The repository validator runs the simulation twice and compares the complete
+The repository validator replays the simulation and compares the complete
 artifact inventory and bytes. The [artifact verification guide](ARTIFACT-VERIFICATION.md)
 explains its filesystem boundaries, resource limits, and recovery. Configured
 environment observations retain their own evidence route.
@@ -148,7 +148,7 @@ environment observations retain their own evidence route.
 ## Shared contract boundary
 
 The simulator reads the contract-v1 golden specimen journey from its bound package
-resource and uses that five-command sequence to drive the existing accession-through-
+resource and uses the command sequence to drive the existing accession-through-
 release slice. Each run emits `scenario-execution.json` with source command, actor,
 time, payload digest, and projected legacy state, plus `observation-envelope.json`
 with the shared `ObservationEnvelope` shape and canonical contract digest.
@@ -245,7 +245,7 @@ source permissions, invalidation conditions, and the independent observed-compar
 path.
 
 The Machine Node and Coordination Horizon validate directly against the accepted
-Governance 2.2.0 release. The First Receipt retains six repository-owned
+Governance 2.2.0 release. The First Receipt retains repository-owned
 selected-future extensions beside the shared orientation schema; focused checks
 keep their simulated meaning and exact extension boundary explicit.
 
@@ -272,7 +272,7 @@ The [current accepted coordinate](#current-accepted-coordinate) summarizes the
 report and accountable scientific mapping receiver. The
 lock owns the exact accepted identities; the Coordination Horizon and First
 Receipt own the living action and return signal. A mapping decision can retain
-the two measurements as distinct, define a supported transformation, assign a
+the measurements as distinct, define a supported transformation, assign a
 source correction, or form a successor selected-future release.
 
 Evidence-led extensions remain available when a documented material benefit earns
