@@ -1,6 +1,6 @@
 # Simulation artifact verification
 
-The aggregate repository check runs the simulation twice in isolated directories,
+The aggregate repository check replays the simulation in isolated directories,
 parses every generated document through the strict JSON boundary, and compares the
 complete set of output paths and their exact bytes. It also derives the observation
 and scenario execution digests named by the release manifest. A successful check
@@ -10,7 +10,7 @@ configured environment evidence remains a separate comparison input.
 ## Admit the artifact family
 
 Repository validation supplies fresh, caller-controlled temporary directories for
-the complete artifact comparison. Native inspection first admits exactly the thirteen
+the complete artifact comparison. Native inspection first admits exactly the
 root-level names in `SIMULATION_ARTIFACTS`; extra files and directories, including
 empty directories, receive an artifact-family rejection before content reads.
 Within those directories, each final artifact is
@@ -44,11 +44,10 @@ and the reader's existing cleanup/recovery policy.
 
 ## Size the supported envelope
 
-These limits select a supported in-memory forecast envelope. The current generated
-family is 104,131 bytes, its largest file is 47,105 bytes, and its deepest container
-is well within the 32-container limit. The file allowance provides explicit growth
-room for that fixture; the aggregate allowance matches the finite publisher's
-existing 32 MiB output budget. Native admission also protects direct inventory calls
+These limits select a supported in-memory forecast envelope. The current
+generated family fits inside them. The file allowance provides growth room for
+that fixture; the aggregate allowance matches the finite publisher's existing
+32 MiB output budget. Native admission also protects direct inventory calls
 and bounds JSON nesting before recursive consumers. A supported producer exceeding
 this envelope is the event for Simulation's owner to review capacities together with
 producer-to-receiver tests and the finite profile. These encoded limits establish
@@ -56,7 +55,7 @@ bounded input work; decoded allocation and process memory remain separate quanti
 
 ## Account for processing work
 
-Membership admission retains at most thirteen names and performs no subtree walk.
+Membership admission retains the declared finite name set and performs no subtree walk.
 Bounded text scanning, decoding and hashing traverse admitted bytes; semantic links
 and canonical digests retain their existing value traversals. Live state includes
 the decoded family and one bounded file/text representation. Runtime allocation and
