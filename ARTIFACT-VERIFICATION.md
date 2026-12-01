@@ -7,6 +7,8 @@ and scenario execution digests named by the release manifest. A successful check
 therefore binds the retained oracle and assumptions to one repeatable artifact set;
 configured environment evidence remains a separate comparison input.
 
+## Admit the artifact family
+
 Repository validation supplies fresh, caller-controlled temporary directories for
 the complete artifact comparison. Native inspection first admits exactly the thirteen
 root-level names in `SIMULATION_ARTIFACTS`; extra files and directories, including
@@ -19,6 +21,8 @@ Concurrent replacement of parent-directory components remains outside this
 repository-local verifier's claim. A caller sharing parent paths with an untrusted
 actor needs a directory-descriptor traversal or an equivalently isolated execution
 boundary.
+
+## Bound file size and JSON depth
 
 The native receiver owns these inclusive representation limits in
 `artifact_boundary.py`: **4 MiB per file, 32 MiB for the complete family, and 32
@@ -38,6 +42,8 @@ syntax, duplicate-key and nonfinite-number admission; the subsequent comparison
 owns document links and digests. Capacity errors retain `ArtifactBoundaryError`
 and the reader's existing cleanup/recovery policy.
 
+## Size the supported envelope
+
 These limits select a supported in-memory forecast envelope. The current generated
 family is 104,131 bytes, its largest file is 47,105 bytes, and its deepest container
 is well within the 32-container limit. The file allowance provides explicit growth
@@ -48,11 +54,15 @@ this envelope is the event for Simulation's owner to review capacities together 
 producer-to-receiver tests and the finite profile. These encoded limits establish
 bounded input work; decoded allocation and process memory remain separate quantities.
 
+## Account for processing work
+
 Membership admission retains at most thirteen names and performs no subtree walk.
 Bounded text scanning, decoding and hashing traverse admitted bytes; semantic links
 and canonical digests retain their existing value traversals. Live state includes
 the decoded family and one bounded file/text representation. Runtime allocation and
 throughput observations can refine this account when a receiving workload needs them.
+
+## Recover reader resources
 
 The artifact reader owns its raw stream, buffered reader, and numeric descriptor.
 Cleanup invalidates the raw stream before releasing the descriptor, so a retained
