@@ -51,7 +51,7 @@ Continue scenario and recovery procedures through [#39](https://github.com/drift
 
 | Reader job | Start here | What this route establishes |
 | --- | --- | --- |
-| Evaluate the repository's role and current result | [`release/repository-role.json`](release/repository-role.json) and [`constellation.lock.json`](constellation.lock.json) | Accepted Simulation identity, exact sibling coordinates, and the current 10/4/3 comparison |
+| Evaluate the repository's role and current result | [`release/repository-role.json`](release/repository-role.json) and [`constellation.lock.json`](constellation.lock.json) | Accepted Simulation identity, sibling coordinates, and comparison result |
 | Run the selected future | [Run it](#run-it) | Deterministic behavior from synthetic inputs and the retained database oracle |
 | Inspect the database comparison target | [`database/README.md`](database/README.md) | Oracle authority, focused proof, evidence ceiling, and return path |
 | Continue the current scientific mapping | [`COORDINATION-HORIZON.json`](COORDINATION-HORIZON.json) and [`first-receipt.json`](first-receipt.json) | Accountable mapping action, acceptance signal, and safe re-entry |
@@ -59,7 +59,7 @@ Continue scenario and recovery procedures through [#39](https://github.com/drift
 
 Read [`AGENTS.md`](AGENTS.md) for the current source, branch, evidence, writing,
 and validation route. The [repository-local skill catalog](.agents/skills/README.md)
-helps choose among four bounded workflows:
+helps choose a bounded workflow:
 
 - [`repository-reentry`](.agents/skills/repository-reentry/SKILL.md) reconstructs
   current source, accepted release, living orientation, and comparison state;
@@ -84,10 +84,9 @@ selected-future release `forecast-2028-FR-v1`. The
 [`constellation lock`](constellation.lock.json) keeps that signed Simulation
 baseline distinct from the accepted Enterprise and Comparative coordinates.
 
-The current comparison classifies all 17 Golden Specimen leaves: **10 agree, 4
-vary in explained ways, and 3 carry materially different measurement meanings**.
-The Enterprise result expresses DNA concentration while the selected future
-expresses copy number.
+The current comparison identifies measurement meanings requiring scientific
+mapping. The Enterprise result expresses DNA concentration while the selected
+future expresses copy number. The comparison record owns the detailed results.
 
 **Current receiver:** accountable scientific mapping for the analyte, value, and
 unit relationship in [Comparative #44](https://github.com/driftframestudios/lims-eln-comparative-evidence/issues/44). The
@@ -270,7 +269,7 @@ coordinates and the current receiving work; the aggregate repository validator
 also runs this check.
 
 The [current accepted coordinate](#current-accepted-coordinate) summarizes the
-report's 10/4/3 classification and accountable scientific mapping receiver. The
+report and accountable scientific mapping receiver. The
 lock owns the exact accepted identities; the Coordination Horizon and First
 Receipt own the living action and return signal. A mapping decision can retain
 the two measurements as distinct, define a supported transformation, assign a

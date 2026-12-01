@@ -17,7 +17,7 @@ identity, release identity, oracle path, and content-addressed binding. Executab
 validation in [`database_oracle.py`](../src/lims_eln_sim/database_oracle.py) and
 the source-owned tests define how the coordinate is checked.
 
-The oracle binds four layers into one reproducible coordinate:
+The oracle binds these layers into a reproducible coordinate:
 
 1. a semantic data contract with native PostgreSQL primitives;
 2. an expand/backfill/validate/cutover/contract migration manifest;
@@ -61,7 +61,7 @@ accountable evidence routes.
 ## Return path
 
 - Return to the [root README](../README.md#current-accepted-coordinate) for the
-  current release, 10/4/3 result, and scientific mapping receiver.
+  current release, comparison result, and scientific mapping receiver.
 - Use the [Coordination Horizon](../COORDINATION-HORIZON.json) and
   [First Receipt](../first-receipt.json) when the oracle comparison changes a
   receiving decision.
