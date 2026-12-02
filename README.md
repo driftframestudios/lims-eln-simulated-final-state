@@ -85,8 +85,8 @@ selected-future release `forecast-2028-FR-v1`. The
 baseline distinct from the accepted Enterprise and Comparative coordinates.
 
 The accepted comparison pairs a concentration with a copy-number result.
-[The scientific mapping review](https://github.com/driftframestudios/lims-eln-comparative-evidence/issues/44)
-owns the analyte, value, and unit relationship. Use the
+The [accountable scientific mapping](https://github.com/driftframestudios/lims-eln-comparative-evidence/issues/44)
+review determines how the analyte, value, and unit relate. Use the
 [Coordination Horizon](COORDINATION-HORIZON.json) for the next receiving action.
 
 The [promotion review](https://github.com/driftframestudios/lims-eln-simulated-final-state/pull/80)
