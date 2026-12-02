@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Add administrative scenario packs and a custody transition example with
+  corrected retry. Preserve specimen state when transition preparation fails.
+- Validate migration history before readiness, preserve vendor replay target
+  identity, and check retained artifact shape before reading it.
+- Lead readers from one scenario to its evidence and recovery routes, and
+  validate pull requests using their actual branch coordinates.
+
 - Adopt the accepted Governance 2.2.0 release across the living constellation,
   orientation markers, and release-role binding while the signed Simulation
   0.3.1 selected-future baseline and repository-owned contracts retain their
