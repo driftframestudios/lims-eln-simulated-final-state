@@ -71,19 +71,13 @@ class CollaborationWorkbenchTests(unittest.TestCase):
             (ROOT / "constellation.lock.json").read_text(encoding="utf-8")
         )
         report = constellation["comparison"]["golden_specimen_report"]
-        counts = report["classification_counts"]
         receiver = report["material_divergence_receiver"].replace("_", " ")
         for signal in (
             "release/repository-role.json",
             f"`{role_manifest['repository_release']}`",
             f"`{role_manifest['external_release']}`",
-            f"all {report['leaf_paths_compared']} Golden Specimen leaves",
-            f"{counts['agreement']} agree",
-            f"{counts['explainable_variation']} vary in explained ways",
-            (
-                f"{counts['material_divergence']} carry materially different "
-                "measurement meanings"
-            ),
+            "https://cometspectrum.io/reports/golden-specimen/comparison.html",
+            "constellation.lock.json",
             receiver,
             "database/README.md",
             ".agents/skills/README.md",
