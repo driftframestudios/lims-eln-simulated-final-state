@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Measure invocation payload budgets against the same captured value used for
+  approval, execution, and replay. The retained forecast artifacts keep their
+  existing identities.
+
 - Add administrative scenario packs and a custody transition example with
   corrected retry. Preserve specimen state when transition preparation fails.
 - Validate migration history before readiness, preserve vendor replay target
