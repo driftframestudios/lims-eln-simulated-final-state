@@ -39,10 +39,9 @@ The fuller [run and test route](#run-it) describes the remaining generated artif
 For insurance and administrative questions, begin with Program's
 [contract examples](https://github.com/driftframestudios/lims-eln-program-specification/blob/main/docs/README.md#try-the-administrative-contract-kit).
 The [administrative scenario guide](docs/administrative-scenarios.md) provides
-the integration branch's versioned pack, independent expected outcomes, and
-an isolated quick start. Program owns its study representation; Simulation
-owns the authored inputs and expected behavior. The signed forecast remains
-the accepted release baseline while this source extension receives review.
+a versioned pack, independent expected outcomes, and an isolated quick start.
+Program owns the study representation. Simulation owns the authored inputs and
+expected behavior.
 
 Choose an environment through [Program's researcher-entry guide](https://github.com/driftframestudios/lims-eln-program-specification/issues/54).
 Continue scenario and recovery procedures through [#39](https://github.com/driftframestudios/lims-eln-simulated-final-state/issues/39).
@@ -53,6 +52,7 @@ Continue scenario and recovery procedures through [#39](https://github.com/drift
 | --- | --- | --- |
 | Evaluate the repository's role and current result | [`release/repository-role.json`](release/repository-role.json) and [`constellation.lock.json`](constellation.lock.json) | Accepted Simulation identity, sibling coordinates, and comparison result |
 | Run the selected future | [Run it](#run-it) | Deterministic behavior from synthetic inputs and the retained database oracle |
+| Inspect bounded operation behavior | [Invocation source](src/lims_eln_sim/bounded_caller.py) | The service uses the captured payload for the size budget, approval, execution, and replay. |
 | Inspect the database comparison target | [`database/README.md`](database/README.md) | Oracle authority, focused proof, evidence ceiling, and return path |
 | Continue the current scientific mapping | [`COORDINATION-HORIZON.json`](COORDINATION-HORIZON.json) and [`first-receipt.json`](first-receipt.json) | Accountable mapping action, acceptance signal, and safe re-entry |
 | Re-enter repository work | [`AGENTS.md`](AGENTS.md) and the [skill catalog](.agents/skills/README.md) | Branch, source, validation, and bounded workflow routes |
@@ -84,16 +84,14 @@ selected-future release `forecast-2028-FR-v1`. The
 [`constellation lock`](constellation.lock.json) keeps that signed Simulation
 baseline distinct from the accepted Enterprise and Comparative coordinates.
 
-The current comparison identifies measurement meanings requiring scientific
-mapping. The Enterprise result expresses DNA concentration while the selected
-future expresses copy number. The comparison record owns the detailed results.
+The accepted comparison pairs a concentration with a copy-number result.
+[The scientific mapping review](https://github.com/driftframestudios/lims-eln-comparative-evidence/issues/44)
+owns the analyte, value, and unit relationship. Use the
+[Coordination Horizon](COORDINATION-HORIZON.json) for the next receiving action.
 
-**Current receiver:** accountable scientific mapping for the analyte, value, and
-unit relationship in [Comparative #44](https://github.com/driftframestudios/lims-eln-comparative-evidence/issues/44). The
-[`Coordination Horizon`](COORDINATION-HORIZON.json) owns the next action: record
-the supported measurement relationship, then assign any resulting change to its
-owning source or to a successor selected-future release. The signed release stays
-available as the recoverable baseline for that decision.
+The [promotion review](https://github.com/driftframestudios/lims-eln-simulated-final-state/pull/80)
+describes changes proposed for the source checkout. The signed forecast
+remains the baseline for the accepted report.
 
 ## Selected future reality
 
