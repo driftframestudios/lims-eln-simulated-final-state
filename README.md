@@ -12,56 +12,54 @@ specifications.
 
 ## Start with one scenario
 
-Run a selected future laboratory workflow and inspect the result it produces.
-The core simulator uses Python's standard library. The [run example](#run-it)
-writes scenario results and observation artifacts to a chosen output directory.
-For a first experiment, retain the Golden Specimen fixture and inspect the
-result before changing one declared input.
+**Quick start, from the repository root with Python 3.11 or newer:**
 
-- **Read first:** the [published comparison](https://cometspectrum.io/reports/golden-specimen/comparison.html) shows where the two modeled paths agree and differ.
-- **Run a local scenario:** use [Run it](#run-it), then inspect the files in the selected output directory.
-- **Understand the storage model:** the [database guide](database/README.md) connects the oracle, its assumptions, and the fitting checks.
+```bash
+PYTHONPATH=src python3 -m lims_eln_sim.cli \
+  --fixture fixtures/golden-specimen.json \
+  --intended-use-profile specification/intended-use-and-applicability-profile.json \
+  --migration-corpus fixtures/representative-migration-corpus.json \
+  --database-oracle database/final-state-database-oracle-v1.json \
+  --output build/first-scenario
+```
+
+Read `build/first-scenario/result.json` for the result and
+`observation-envelope.json` for its source-bound comparison input. The command
+uses the standard library and repository-owned synthetic fixtures. Choose a
+fresh output directory for a separate experiment.
+
+To try one transition, [replay a custody correction](#replay-a-custody-correction).
+The example shows which state survives a rejected request and what changes on retry.
+
+The [published comparison](https://cometspectrum.io/reports/golden-specimen/comparison.html)
+shows how this selected future compares with the implementation. The
+[database guide](database/README.md) explains the oracle and its evidence boundary.
+The fuller [run and test route](#run-it) describes the remaining generated artifacts.
 
 For insurance and administrative questions, begin with Program's
 [contract examples](https://github.com/driftframestudios/lims-eln-program-specification/blob/main/docs/README.md#try-the-administrative-contract-kit).
-The replayable administrative scenario packs are the next layer in
-[#38](https://github.com/driftframestudios/lims-eln-simulated-final-state/issues/38).
-Program's example establishes the representation; each Simulation pack will
-supply its own construction, expected behavior, and evidence limits.
+The [administrative scenario guide](docs/administrative-scenarios.md) provides
+a versioned pack, independent expected outcomes, and an isolated quick start.
+Program owns the study representation. Simulation owns the authored inputs and
+expected behavior.
 
-## Current accepted coordinate
-
-The [`repository role manifest`](release/repository-role.json) identifies this
-repository as the `simulated_final_state`, with repository release `0.3.1` and
-selected-future release `forecast-2028-FR-v1`. The
-[`constellation lock`](constellation.lock.json) keeps that signed Simulation
-baseline distinct from the accepted Enterprise and Comparative coordinates.
-
-The current comparison classifies all 17 Golden Specimen leaves: **10 agree, 4
-vary in explained ways, and 3 carry materially different measurement meanings**.
-The Enterprise result expresses DNA concentration while the selected future
-expresses copy number.
-
-**Current receiver:** accountable scientific mapping for the analyte, value, and
-unit relationship. The
-[`Coordination Horizon`](COORDINATION-HORIZON.json) owns the next action: record
-the supported measurement relationship, then assign any resulting change to its
-owning source or to a successor selected-future release. The signed release stays
-available as the recoverable baseline for that decision.
+Choose an environment through [Program's researcher-entry guide](https://github.com/driftframestudios/lims-eln-program-specification/issues/54).
+Continue scenario and recovery procedures through [#39](https://github.com/driftframestudios/lims-eln-simulated-final-state/issues/39).
 
 ## Choose a route
 
 | Reader job | Start here | What this route establishes |
 | --- | --- | --- |
-| Evaluate the repository's role and current result | [`release/repository-role.json`](release/repository-role.json) and [`constellation.lock.json`](constellation.lock.json) | Accepted Simulation identity, exact sibling coordinates, and the current 10/4/3 comparison |
+| Evaluate the repository's role and current result | [`release/repository-role.json`](release/repository-role.json) and [`constellation.lock.json`](constellation.lock.json) | Accepted Simulation identity, sibling coordinates, and comparison result |
 | Run the selected future | [Run it](#run-it) | Deterministic behavior from synthetic inputs and the retained database oracle |
+| Inspect bounded operation behavior | [Invocation source](src/lims_eln_sim/bounded_caller.py) | The service uses the captured payload for the size budget, approval, execution, and replay. |
 | Inspect the database comparison target | [`database/README.md`](database/README.md) | Oracle authority, focused proof, evidence ceiling, and return path |
 | Continue the current scientific mapping | [`COORDINATION-HORIZON.json`](COORDINATION-HORIZON.json) and [`first-receipt.json`](first-receipt.json) | Accountable mapping action, acceptance signal, and safe re-entry |
 | Re-enter repository work | [`AGENTS.md`](AGENTS.md) and the [skill catalog](.agents/skills/README.md) | Branch, source, validation, and bounded workflow routes |
 
 Read [`AGENTS.md`](AGENTS.md) for the current source, branch, evidence, writing,
 and validation route. The [repository-local skill catalog](.agents/skills/README.md)
-helps choose among four bounded workflows:
+helps choose a bounded workflow:
 
 - [`repository-reentry`](.agents/skills/repository-reentry/SKILL.md) reconstructs
   current source, accepted release, living orientation, and comparison state;
@@ -77,6 +75,23 @@ helps choose among four bounded workflows:
 These skills are self-contained and carry `source_band: public_possible` while
 natural use tests their local fit. A separate public-ready review is the event
 that can promote one into a public projection.
+
+## Current accepted coordinate
+
+The [`repository role manifest`](release/repository-role.json) identifies this
+repository as the `simulated_final_state`, with repository release `0.3.1` and
+selected-future release `forecast-2028-FR-v1`. The
+[`constellation lock`](constellation.lock.json) keeps that signed Simulation
+baseline distinct from the accepted Enterprise and Comparative coordinates.
+
+The accepted comparison pairs a concentration with a copy-number result.
+The [accountable scientific mapping](https://github.com/driftframestudios/lims-eln-comparative-evidence/issues/44)
+review determines how the analyte, value, and unit relate. Use the
+[Coordination Horizon](COORDINATION-HORIZON.json) for the next receiving action.
+
+The [promotion review](https://github.com/driftframestudios/lims-eln-simulated-final-state/pull/80)
+describes changes proposed for the source checkout. The signed forecast
+remains the baseline for the accepted report.
 
 ## Selected future reality
 
@@ -112,7 +127,7 @@ not reopen the simulated closures.
 - representative migration, rollback, clean restore, and data exit;
 - a canonical database oracle binding native PostgreSQL primitives, an
   expand-through-contract migration manifest, rehearsal evidence, recovery
-  objectives, and five acceptance projections into one comparison coordinate;
+  objectives, and acceptance projections into a comparison coordinate;
 - tenant authorization, recursive keyed trace pseudonymization, telemetry, and incident exercises;
 - an executable AWS Parameter Store and Secrets Manager provider boundary with
   value-free receipts;
@@ -120,51 +135,40 @@ not reopen the simulated closures.
 - a bounded-caller control plane with read, narrow-write, and approval-gated
   broad-write operations;
 - failure twins for missing approval, cross-tenant scope, and unreleased operations;
-- assumptions, forecasts, decisions, falsifiers, and four fully closed simulated
+- assumptions, forecasts, decisions, falsifiers, and fully closed simulated
   receipt manifests.
 
-The aggregate repository check runs the simulation twice in isolated directories,
-parses every generated document through the strict JSON boundary, and compares the
-complete set of output paths and their exact bytes. It also derives the observation
-and scenario execution digests named by the release manifest. A successful check
-therefore binds the retained oracle and assumptions to one repeatable artifact set;
-configured environment evidence remains a separate comparison input.
-
-Repository validation supplies fresh, caller-controlled temporary directories for
-the complete artifact comparison. Within those directories, each final artifact is
-opened with the platform's `O_NOFOLLOW` support and verified as a regular file.
-Artifact verification completes on platforms that supply this final-path protection;
-other platforms receive a boundary error before artifact bytes enter comparison.
-Concurrent replacement of parent-directory components remains outside this
-repository-local verifier's claim. A caller sharing parent paths with an untrusted
-actor needs a directory-descriptor traversal or an equivalently isolated execution
-boundary.
+The repository validator replays the simulation and compares the complete
+artifact inventory and bytes. The [artifact verification guide](ARTIFACT-VERIFICATION.md)
+explains its filesystem boundaries, resource limits, and recovery. Configured
+environment observations retain their own evidence route.
 
 ## Shared contract boundary
 
-The simulator reads the contract-v1 golden specimen journey from its bound package
-resource and uses that five-command sequence to drive the existing accession-through-
-release slice. Each run emits `scenario-execution.json` with source command, actor,
-time, payload digest, and projected legacy state, plus `observation-envelope.json`
-with the shared `ObservationEnvelope` shape and canonical contract digest.
+The [contract reference](SIMULATION-REFERENCE.md#shared-contract-boundary)
+explains the Program scenario, packaged snapshots, and optional conformance check.
 
-The repository stays runnable without fetching its sibling package. It packages
-byte-identical scenario and schema snapshots with their raw and canonical digests.
-The accepted Program 0.3.1 package is also available to authenticated readers through
-one full-commit Git requirement, pinned at
-`4d06eeb7f96910311fbcb7f51547c978b6a07290`. A focused conformance command compares
-the snapshots and emitted values with the authoritative Pydantic models whenever the
-installed package or a sibling source checkout is available:
+## Replay a custody correction
 
-```bash
-python3 tools/check_contract_conformance.py \
-  --contract-source ../lims-eln-program-specification/src
+The [`Specimen.transition` example](src/lims_eln_sim/domain.py) follows one
+synthetic specimen from accession to custody. Run it from the repository root
+with the standard library. The model supports Python 3.11 and newer.
+
+```sh
+PYTHONPATH=src python3 -m doctest -v src/lims_eln_sim/domain.py
 ```
 
-In an authenticated Python 3.12+ environment, the optional `contract-conformance`
-extra installs that exact source commit. The snapshot remains the standalone forecast
-path on the repository's current Python 3.11+ runtime; a later reviewed full commit
-can replace the pin without changing the shared projection identity.
+For the researcher path on CPython 3.12, use `uv` to run the example together
+with the custody admission and preparation regressions. This command installs
+pytest in an isolated environment. A pass establishes that the model retains
+the prior state on rejection and records one custody event on a corrected retry.
+
+```sh
+PYTHONPATH=src uv run --isolated --no-project --python 3.12 --with pytest==9.2.0 \
+  -- python -m pytest -q --doctest-modules src/lims_eln_sim/domain.py \
+  tests/optional/test_custody_transition.py \
+  tests/test_simulation.py::SimulationTests::test_transition_preparation_preserves_prior_view_and_corrected_retry
+```
 
 ## Run it
 
@@ -208,50 +212,10 @@ parity without modeling a second schema-migration runner.
 
 ## Coordination Horizon
 
-[`COORDINATION-HORIZON.json`](COORDINATION-HORIZON.json) describes the current focus,
-receiving work, retained possibilities, and re-entry path without
-binding the collaboration to a particular planning vocabulary.
-
-[`machine-node.json`](machine-node.json) and [`first-receipt.json`](first-receipt.json)
-provide an orientation-only re-entry surface with contract digests, evidence posture,
-source permissions, invalidation conditions, and the independent observed-comparison
-path.
-
-The Machine Node and Coordination Horizon validate directly against the accepted
-Governance 2.2.0 release. The First Receipt retains six repository-owned
-selected-future extensions beside the shared orientation schema; focused checks
-keep their simulated meaning and exact extension boundary explicit.
-
-[`receipts/promotion-receipt.json`](receipts/promotion-receipt.json) records the
-observed signed release event, accepted source objects, reproducible archive,
-hosted checks, and local verification while preserving simulated forecast authority.
-`python3 tools/verify_release_coordinate.py` verifies the annotated tag, accepted
-history, source tree, archive bytes, receipt carrier, and repository-trusted signer.
-
-[`constellation.lock.json`](constellation.lock.json) records the signed Simulation
-baseline alongside the accepted Enterprise `v0.3.2` and Comparative
-`comparison-v0.3.2` releases. It keeps each release separate from the later commit
-that records its observation. For Comparative Evidence, it also records the `docs`
-revision and manifest digest that publish the 0.3.2 report at
-`https://cometspectrum.io/`.
-The lock's `constellation_version` therefore advances to `0.3.2`; the Simulation
-repository remains `0.3.1`, and its signed forecast remains
-`forecast-2028-FR-v1`.
-`python tools/check_living_constellation.py` checks these accepted sibling
-coordinates and the current receiving work; the aggregate repository validator
-also runs this check.
-
-The [current accepted coordinate](#current-accepted-coordinate) summarizes the
-report's 10/4/3 classification and accountable scientific mapping receiver. The
-lock owns the exact accepted identities; the Coordination Horizon and First
-Receipt own the living action and return signal. A mapping decision can retain
-the two measurements as distinct, define a supported transformation, assign a
-source correction, or form a successor selected-future release.
-
-Evidence-led extensions remain available when a documented material benefit earns
-their qualification cost.
-[`ledgers/assumptions.json`](ledgers/assumptions.json) resolves every assumption
-identifier cited by the selected-future closure and names its recalculation trigger.
+The [Coordination Horizon](COORDINATION-HORIZON.json) and
+[First Receipt](first-receipt.json) own the current receiver and re-entry
+signal. The [simulation reference](SIMULATION-REFERENCE.md#coordination-horizon)
+explains their relationship to the accepted release and sibling coordinates.
 
 ## Branching
 

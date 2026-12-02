@@ -56,7 +56,7 @@ from lims_eln_sim.safety import (
 )
 from lims_eln_sim.simulation import closure_bundle, run, write_bundle
 from lims_eln_sim.receipt_checks import verify_family
-from lims_eln_sim.vendors import IdempotencyConflict, SapioEmulator
+from lims_eln_sim.vendors import AmbiguousWrite, IdempotencyConflict, SapioEmulator
 
 
 class SimulationTests(unittest.TestCase):
@@ -338,6 +338,82 @@ class SimulationTests(unittest.TestCase):
                 lambda unused: {"unexpected": True},
             )
 
+    def test_bounded_caller_budget_uses_captured_canonical_bytes(self) -> None:
+        now = datetime(2028, 6, 30, 14, 0, tzinfo=timezone.utc)
+        caller = Caller("reader", "tenant-simulated", ("reader",))
+        # Canonical JSON escapes both this accent and the surrogate pair.
+        canonical_bytes = b'{"value":"\\u00e9\\ud83d\\ude00"}'
+        for budget in (len(canonical_bytes), len(canonical_bytes) - 1):
+            with self.subTest(budget=budget):
+                contract = OperationContract(
+                    "read", EffectClass.READ, ("reader",), 1, budget, False,
+                )
+                original = {"value": "é😀"}
+                intent = CallIntent("request", "read", caller.tenant_id, (), original, now.isoformat())
+                original.clear()
+                handler = mock.Mock(return_value={"accepted": True})
+                registry = OperationRegistry((contract,), clock=lambda: now)
+                self.assertEqual(intent.payload_size_bytes, len(canonical_bytes))
+                if budget == len(canonical_bytes):
+                    registry.invoke(caller, intent, handler)
+                    self.assertEqual(handler.call_args.args[0].payload, {"value": "é😀"})
+                else:
+                    with self.assertRaisesRegex(CallerBoundary, "payload supports at most"):
+                        registry.invoke(caller, intent, handler)
+                    handler.assert_not_called()
+
+    def test_bounded_caller_snapshot_survives_caller_and_handler_mutation(self) -> None:
+        now = datetime(2028, 6, 30, 14, 0, tzinfo=timezone.utc)
+        caller = Caller("operator", "tenant-simulated", ("operator",))
+        captured = {"values": ["ok"]}
+        expected_digest = digest({
+            "operation_id": "write", "tenant_id": caller.tenant_id,
+            "record_ids": (), "payload": captured,
+        })
+        for mutation in ("growth", "non_json", "nested"):
+            with self.subTest(mutation=mutation):
+                contract = OperationContract(
+                    "write", EffectClass.BROAD_WRITE, ("operator",), 1, 17, True,
+                )
+                registry = OperationRegistry((contract,), clock=lambda: now)
+                original = deepcopy(captured)
+                intent = CallIntent("request", "write", caller.tenant_id, (), original, now.isoformat())
+                approval = Approval(
+                    "approval", intent.request_id, caller.caller_id, "write",
+                    contract.version, contract.contract_digest, caller.tenant_id,
+                    (), expected_digest, "approver", "simulated_accountable_approver",
+                    "2028-06-30T13:59:00Z", "2028-06-30T14:05:00Z",
+                )
+                if mutation == "growth":
+                    original["extra"] = "x" * 100
+                elif mutation == "non_json":
+                    original["extra"] = object()
+                else:
+                    original["values"].append("caller change")
+                before_values = list(original["values"])
+                before_extra = original.get("extra")
+                executions = []
+
+                def execute(received):
+                    self.assertEqual(received.payload, captured)
+                    self.assertEqual(received.payload_digest, expected_digest)
+                    self.assertEqual(received.payload_size_bytes, 17)
+                    received.payload["values"].append("handler change")
+                    executions.append(received)
+                    return {"values": received.payload["values"]}
+
+                receipt = registry.invoke(caller, intent, execute, approval=approval)
+                self.assertEqual(receipt["payload_digest"], expected_digest)
+                self.assertEqual(intent.decoded_payload(), captured)
+                self.assertEqual(intent.payload_digest, expected_digest)
+                self.assertEqual(original["values"], before_values)
+                self.assertIs(original.get("extra"), before_extra)
+                executions[0].payload["values"].append("later handler change")
+                receipt["outcome"]["values"].append("receipt consumer change")
+                replay = registry.invoke(caller, intent, execute, approval=approval)
+                self.assertEqual(len(executions), 1)
+                self.assertEqual(replay["outcome"], {"values": ["ok", "handler change"]})
+
     def test_bounded_caller_uses_service_time_for_freshness_and_approval(
         self,
     ) -> None:
@@ -460,6 +536,30 @@ class SimulationTests(unittest.TestCase):
         with self.assertRaises(IdempotencyConflict):
             vendor.write("request-1", "SPM-SYN-1", {"revision": 2})
 
+    def test_vendor_replay_preserves_target_and_accepted_state(self) -> None:
+        for outcome in ("acknowledged", "commit_with_uncertain_response"):
+            with self.subTest(outcome=outcome):
+                vendor = SapioEmulator()
+                payload = {"revision": 1, "measurement": {"value": "1.250000"}}
+                if outcome == "commit_with_uncertain_response":
+                    with self.assertRaises(AmbiguousWrite):
+                        vendor.write("request-1", "SPM-SYN-A", payload, outcome=outcome)
+                    first = vendor.reconcile("request-1")
+                else:
+                    first = vendor.write("request-1", "SPM-SYN-A", payload)
+                before = deepcopy((vendor.records, vendor.writes, vendor.event_queue))
+                for target, replay_payload in (
+                    ("SPM-SYN-B", payload),
+                    ("SPM-SYN-A", {**payload, "revision": 2}),
+                ):
+                    with self.assertRaises(IdempotencyConflict):
+                        vendor.write("request-1", target, replay_payload)
+                    self.assertEqual(before, (vendor.records, vendor.writes, vendor.event_queue))
+                self.assertEqual(first, vendor.write("request-1", "SPM-SYN-A", payload))
+                self.assertEqual(first, vendor.reconcile("request-1"))
+                self.assertEqual(digest(payload), first["content_digest"])
+                self.assertEqual(before, (vendor.records, vendor.writes, vendor.event_queue))
+
     def test_tenant_boundary_provides_governed_path(self) -> None:
         principal = Principal("scientist-1", "tenant-a", ("reviewer",))
         with self.assertRaisesRegex(AuthorizationBoundary, "governed transfer workflow"):
@@ -533,6 +633,51 @@ class SimulationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "complete audit lineage"):
             validate_representative_corpus(revision_drift)
 
+    def test_migration_admission_and_readiness_require_coherent_lifecycle(self) -> None:
+        changes = (
+            ("unknown_event", "released lifecycle", lambda record: record["audit"][-1].update(event="unreviewed_external_event")),
+            ("skipped_transition", "released lifecycle", lambda record: record["audit"][1].update(event="instrument_complete")),
+            ("reversed_transition", "released lifecycle", lambda record: record["audit"][2].update(event="accessioned")),
+            ("terminal_status", "terminal audit", lambda record: record.update(status="received")),
+        )
+        for label, message, change in changes:
+            with self.subTest(case=label):
+                corpus = deepcopy(self.migration_corpus)
+                change(corpus["records"][0])
+                with self.assertRaisesRegex(ValueError, message):
+                    validate_representative_corpus(corpus)
+                unused_target, report = MigrationHarness().migrate(corpus["records"])
+                self.assertTrue(report.semantic_parity)
+                self.assertFalse(report.rollback_ready)
+                with self.assertRaisesRegex(ValueError, message):
+                    run(
+                        self.fixture, intended_use_profile=self.intended_use_profile,
+                        migration_corpus=corpus, database_oracle=self.database_oracle,
+                        redaction_key=self.redaction_key,
+                    )
+
+    def test_migration_accepts_correction_and_rerelease_history(self) -> None:
+        for terminal, events in (
+            ("corrected", ("corrected",)),
+            ("released", ("corrected", "released")),
+        ):
+            with self.subTest(terminal=terminal):
+                corpus = deepcopy(self.migration_corpus)
+                record = corpus["records"][0]
+                record["audit"].extend(
+                    {"sequence": sequence, "event": event}
+                    for sequence, event in enumerate(events, start=6)
+                )
+                record.update(status=terminal, revision=len(record["audit"]))
+                corpus["profile"]["lineage_depth"] = [len(item["audit"]) for item in corpus["records"]]
+                before = deepcopy(corpus)
+                records = validate_representative_corpus(corpus)
+                target, report = MigrationHarness().migrate(records)
+                self.assertTrue(report.semantic_parity)
+                self.assertTrue(report.rollback_ready)
+                self.assertEqual(before, corpus)
+                self.assertEqual(before["records"], target)
+
     def test_migration_readiness_distinguishes_boolean_from_integer_revision(
         self,
     ) -> None:
@@ -595,6 +740,37 @@ class SimulationTests(unittest.TestCase):
         self.assertEqual(specimen.revision, 1)
         self.assertIsNone(specimen.custody_location)
         self.assertEqual(len(specimen.audit), 1)
+
+    def test_transition_preparation_preserves_prior_view_and_corrected_retry(self) -> None:
+        cases = (
+            ("malformed_time", "not-an-instant", {}, ValueError),
+            ("naive_text", "2028-06-30T14:00:01", {}, ValueError),
+            ("naive_datetime", datetime(2028, 6, 30, 14, 0, 1), {}, ValueError),
+            ("unsupported_detail", "2028-06-30T14:00:01Z", {"value": object()}, TypeError),
+            ("nonfinite_detail", "2028-06-30T14:00:01Z", {"value": float("nan")}, ValueError),
+        )
+        for label, occurred_at, extra_detail, error in cases:
+            with self.subTest(case=label):
+                specimen = Specimen("SPM-SYN-PREPARE", "TENANT-SYN-001", "source-sim")
+                specimen.result = {"measurements": [{"value": "1.250000"}]}
+                specimen.artifact_digest = digest({"artifact": "SYNTHETIC-PREPARE"})
+                specimen.transition("accessioned", "simulated-operator", {}, "2028-06-30T14:00:00Z")
+                before = specimen.view()
+                with self.assertRaises(error) as caught:
+                    specimen.transition(
+                        "in_custody", "simulated-operator",
+                        {"location": "LOCATION-SYN-001", **extra_detail}, occurred_at,
+                    )
+                self.assertIs(type(caught.exception), error)
+                self.assertEqual(before, specimen.view())
+                specimen.transition(
+                    "in_custody", "simulated-operator",
+                    {"location": "LOCATION-SYN-001"}, "2028-06-30T14:00:01Z",
+                )
+                self.assertEqual(("in_custody", 2, "LOCATION-SYN-001", 2), (
+                    specimen.status, specimen.revision, specimen.custody_location, len(specimen.audit),
+                ))
+                self.assertEqual(before["audit"], specimen.view()["audit"][:1])
 
     def test_shared_projection_rejects_executed_custody_drift(self) -> None:
         original_transition = Specimen.transition

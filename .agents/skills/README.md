@@ -1,6 +1,6 @@
 # Repository-local skill catalog
 
-These four portable contracts help a collaborator choose a bounded workflow for
+These portable contracts help a collaborator choose a bounded workflow for
 the Simulated Final State repository. Begin with the repository's
 [`AGENTS.md`](../../AGENTS.md) for current source, branch, evidence, and
 validation guidance; use this catalog when the work needs one of the more
